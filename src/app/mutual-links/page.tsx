@@ -2,9 +2,16 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/page-shell";
 import { SectionHeading } from "@/components/section-heading";
 import { LinkCard } from "@/components/link-card";
+import Image from "next/image";
+import { SITE_URL } from "@/lib/site-config";
 import { getMutualLinks } from "@/lib/site-meta";
 
 export const metadata: Metadata = { title: "Mutual Links" };
+
+const bannerImage = new URL("/Banner.png", SITE_URL).href;
+const bannerHtml = `<a href="${SITE_URL.href}">
+  <img src="${bannerImage}" alt="やーはりのサイト" width="300" height="140">
+</a>`;
 
 export default async function Page() {
   const links = await getMutualLinks();
@@ -17,6 +24,20 @@ export default async function Page() {
           <LinkCard key={l.url} link={l} />
         ))}
       </div>
+      <section className="mt-24">
+        <SectionHeading title="SITE BANNER" index="07" />
+        <div className="mt-10 grid gap-6 md:grid-cols-2 md:items-start">
+          <a href={SITE_URL.href} className="block w-fit" aria-label="Yahari. | Portfolio">
+            <Image src="/Banner.png" alt="やーはりのサイトバナー" width={300} height={140} />
+          </a>
+          <div>
+            <p className="mb-3 text-sm">サイトにリンクする場合は、以下のHTMLをお使いください。</p>
+            <pre className="overflow-x-auto border border-foreground p-4 text-xs leading-relaxed">
+              <code>{bannerHtml}</code>
+            </pre>
+          </div>
+        </div>
+      </section>
     </PageShell>
   );
 }

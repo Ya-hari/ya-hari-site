@@ -4,29 +4,36 @@ import { LangProvider } from "@/components/lang-provider";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { SITE_URL } from "@/lib/site-config";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap" });
 const noto = Noto_Sans_JP({ variable: "--font-noto", subsets: ["latin"], display: "swap" });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ya-hari.skyia.jp";
 const description = "やーはりのポートフォリオサイト。OSSやWebアプリケーションの開発をしています。";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: SITE_URL,
   title: { default: "Yahari. | Portfolio", template: "%s | Yahari." },
   description,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: siteUrl,
+    url: SITE_URL,
     siteName: "Yahari.",
     title: "Yahari. | Portfolio",
     description,
+    images: [{ url: "/OGP.png", width: 1200, height: 630, alt: "Yahari. | Portfolio" }],
     locale: "ja_JP",
   },
-  twitter: { card: "summary", title: "Yahari. | Portfolio", description, creator: "@Yaaaaahari" },
+  twitter: {
+    card: "summary_large_image",
+    title: "Yahari. | Portfolio",
+    description,
+    creator: "@Yaaaaahari",
+    images: ["/OGP.png"],
+  },
   icons: { icon: "/icon.png", apple: "/icon.png" },
 };
 
