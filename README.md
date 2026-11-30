@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yahari. — Portfolio
 
-## Getting Started
+Next.js (App Router) / Tailwind CSS v4 / shadcn/ui / GSAP / Lenis
 
-First, run the development server:
+## 開発
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev      # http://localhost:3000
+bun run typecheck
+bun run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 環境変数
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`.env.example` を `.env.local` にコピーして設定します（Vercel では Project Settings → Environment Variables）。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 変数 | 用途 | 必須 |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | canonical / OGP / sitemap の URL（例: `https://ya-hari.skyia.jp`） | 推奨 |
+| `LASTFM_API_KEY` | Last.fm API キー（`/about/music` とホームの Listening） | 音楽表示に必要 |
+| `LASTFM_USER` | Last.fm のユーザー名 | 音楽表示に必要 |
 
-## Learn More
+Last.fm の 2 つが無い場合、Listening セクションは非表示、`/about/music` は「取得できません」表示になります。
 
-To learn more about Next.js, take a look at the following resources:
+## Vercel へのデプロイ
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Vercel で GitHub リポジトリを Import（Framework Preset は Next.js が自動検出されます）
+2. 上の環境変数を Production / Preview に設定
+3. Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+外部データ（相互リンクのメタ・GitHub の OGP・GitHub の草・Last.fm）はサーバー側で取得し、ISR でキャッシュされます。
