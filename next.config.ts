@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
         pathname: "/banners/normal.png",
         search: "",
       },
+      {
+        protocol: "https",
+        hostname: "irumi.irumination.com",
+        port: "",
+        pathname: "/banner.png",
+        search: "",
+      },
     ],
   },
 };
