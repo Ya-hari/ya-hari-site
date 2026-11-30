@@ -17,10 +17,10 @@ export function LinkCard({ link }: { link: MutualLink & { meta: SiteMeta } }) {
         <Image
           src={link.image}
           alt={`${link.name} banner`}
-          width={600}
-          height={200}
+          width={1000}
+          height={400}
           unoptimized={link.image.endsWith(".gif")}
-          className="h-36 w-full border-b border-foreground object-cover"
+          className="block h-auto w-full border-b border-foreground"
         />
       )}
       <div className="flex flex-1 flex-col gap-2 p-4">

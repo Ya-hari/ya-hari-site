@@ -10,6 +10,8 @@ export const mutualLinks: MutualLink[] = [
   { name: "Yuito-IT", url: "https://www.yuito-it.jp/ja/home/", image: "/yuitopia.gif" },
   { name: "Shihiro", url: "https://shihiro.com/about", image: "/shihiro-banner.png" },
   { name: "ActiveTK", url: "https://profile.activetk.jp/" },
+  { name: "まろん", url: "https://montblank.fun/", image: "https://montblank.fun/banners/normal.png" },
+  { name: "y.y", url: "https://y-dev.pages.dev/" }
 ];
 
 export type SiteMeta = { title?: string; description?: string; image?: string };
