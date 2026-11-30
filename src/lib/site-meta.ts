@@ -11,7 +11,8 @@ export const mutualLinks: MutualLink[] = [
   { name: "Shihiro", url: "https://shihiro.com/about", image: "/shihiro-banner.png" },
   { name: "ActiveTK", url: "https://profile.activetk.jp/" },
   { name: "まろん", url: "https://montblank.fun/", image: "https://montblank.fun/banners/normal.png" },
-  { name: "y.y", url: "https://y-dev.pages.dev/" }
+  { name: "y.y", url: "https://y-dev.pages.dev/" },
+  { name: "axen", url: "https://www.axen.jp/" } ,
 ];
 
 export type SiteMeta = { title?: string; description?: string; image?: string };
