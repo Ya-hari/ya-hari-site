@@ -13,6 +13,7 @@ export const mutualLinks: MutualLink[] = [
   { name: "まろん", url: "https://montblank.fun/", image: "https://montblank.fun/banners/normal.png" },
   { name: "y.y", url: "https://y-dev.pages.dev/" },
   { name: "axen", url: "https://www.axen.jp/" } ,
+  { name: "IRUMI", url: "irumi.irumination.com", image: "https://irumi.irumination.com/banner.png" }
 ];
 
 export type SiteMeta = { title?: string; description?: string; image?: string };
