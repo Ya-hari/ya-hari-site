@@ -17,6 +17,20 @@ const nextConfig: NextConfig = {
         pathname: "/banner.png",
         search: "",
       },
+      {
+        protocol: "https",
+        hostname: "hacha.dev",
+        port: "",
+        pathname: "/banner.png",
+        search: "",
+      },
+      {
+        protocol: "https",
+        hostname: "umaii.f5.si",
+        port: "",
+        pathname: "/img/banner.png",
+        search: "",
+      },
     ],
   },
 };
