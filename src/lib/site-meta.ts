@@ -16,7 +16,7 @@ export const mutualLinks: MutualLink[] = [
   { name: "IRUMI", url: "https://irumi.irumination.com", image: "https://irumi.irumination.com/banner.png" },
   { name: "Hacha", url: "https://hacha.dev", image: "https://hacha.dev/banner.png" },
   { name: "雨音 とき", url: "https://amanetoki.com/" },
-  { name: "あおい", url: "https://aoi.works/" },
+  { name: "Tettu0530", url: "https://tettu.dev/ja" },
   { name: "ぬこぬこ", url: "https://nukonuko-profile.pages.dev/" },
   { name: "うまいだんご", url: "https://umaii.f5.si/", image: "https://umaii.f5.si/img/banner.png" },
 ];
