@@ -19,6 +19,7 @@ export const mutualLinks: MutualLink[] = [
   { name: "Tettu0530", url: "https://tettu.dev/ja" },
   { name: "ぬこぬこ", url: "https://nukonuko-profile.pages.dev/" },
   { name: "うまいだんご", url: "https://umaii.f5.si/", image: "https://umaii.f5.si/img/banner.png" },
+  { name: "しりとる", url: "https://shiritoru.com/", },
 ];
 
 export type SiteMeta = { title?: string; description?: string; image?: string };
