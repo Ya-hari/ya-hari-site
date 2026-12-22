@@ -12,7 +12,7 @@ export function ContactSection() {
 
   return (
     <Reveal className="px-6 pt-24 md:px-20 md:pt-32">
-      <SectionHeading title="CONTACT" index="07" />
+      <SectionHeading title="CONTACT" index="06" />
 
       <div className="mt-10 md:ml-[3.5rem]">
         <a

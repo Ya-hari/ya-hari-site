@@ -4,7 +4,16 @@ import { cn } from "@/lib/utils";
  * セクション見出し。裏に特大の番号を敷く（奇数=塗り / 偶数=袋文字）。
  * mix-blend-difference で、黒い要素と重なった部分だけ反転する。
  */
-export function SectionHeading({ title, index }: { title: string; index: string }) {
+export function SectionHeading({
+  title,
+  index,
+  as: Tag = "h2",
+}: {
+  title: string;
+  index: string;
+  /** サブページの主見出しは h1 にする（1ページに h1 を1つ置くため） */
+  as?: "h1" | "h2";
+}) {
   const outlined = Number(index) % 2 === 0;
 
   return (
@@ -20,13 +29,13 @@ export function SectionHeading({ title, index }: { title: string; index: string 
       >
         {index}
       </span>
-      <h2
+      <Tag
         data-reveal
         className="relative z-10 flex items-end gap-1 text-[clamp(2.5rem,5.4vw,4.5rem)] leading-none font-extrabold tracking-tight"
       >
         {title}
         <span className="mb-1 text-xs font-normal tracking-normal">/ {index}</span>
-      </h2>
+      </Tag>
     </div>
   );
 }

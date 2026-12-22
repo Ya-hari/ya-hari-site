@@ -41,7 +41,7 @@ export const content = {
     contact: {
       lead: "お仕事のご相談、OSSへの参加、ちょっとした雑談など、お気軽にご連絡ください。",
       button: "Contact",
-      form: { name: "お名前", email: "メールアドレス", message: "メッセージ", send: "送信する" },
+      form: { name: "お名前", email: "メールアドレス", message: "メッセージ", send: "送信する", sent: "メールアプリを開きました" },
       note: "送信するとメールアプリが開きます。",
     },
   },
@@ -79,7 +79,7 @@ export const content = {
     contact: {
       lead: "Feel free to reach out about work, joining OSS projects, or just a chat.",
       button: "Contact",
-      form: { name: "Name", email: "Email", message: "Message", send: "Send" },
+      form: { name: "Name", email: "Email", message: "Message", send: "Send", sent: "Mail app opened" },
       note: "Sending opens your mail app.",
     },
   },

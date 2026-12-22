@@ -1,13 +1,17 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ya-hari.skyia.jp";
-const paths = ["", "/about", "/works", "/mutual-links", "/links", "/kubernetes", "/contact"];
+import { PAGES } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((p) => ({
-    url: `${siteUrl}${p}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: p === "" ? 1 : 0.7,
-  }));
+  // ビルドした日時を最終更新日とする（静的サイトなので、内容が変わるのはデプロイのときだけ）
+  const lastModified = new Date();
+  return [
+    { url: new URL("/", SITE_URL).href, lastModified, changeFrequency: "weekly", priority: 1 },
+    ...Object.values(PAGES).map((p) => ({
+      url: new URL(p.path, SITE_URL).href,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: p.path === "/about" || p.path === "/works" ? 0.9 : 0.7,
+    })),
+  ];
 }

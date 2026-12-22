@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
 import { KubernetesPage } from "@/components/kubernetes-page";
+import { PAGES, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kubernetes",
-  description: "Kubernetes への愛を語るページ。",
-};
+export const metadata = pageMetadata(PAGES.kubernetes);
 
 export default function Page() {
-  return <KubernetesPage />;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd(PAGES.kubernetes)} />
+      <KubernetesPage />
+    </>
+  );
 }

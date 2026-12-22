@@ -3,13 +3,10 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { animate, motion, useMotionValue, useReducedMotion, type PanInfo } from "motion/react";
+import { DragBack } from "@/components/drag-back";
 import { useLang } from "@/components/lang-provider";
 
 const mask = "inline-block overflow-hidden align-bottom";
-
-/** 帯を離したあと、投げた勢いを残したまま定位置へ戻るばね */
-const settle = { type: "spring", stiffness: 140, damping: 13, mass: 1 } as const;
 
 /**
  * 「HA」と、その上の帯。帯は白 + mix-blend-difference なので、重なったところの色が反転する
@@ -19,30 +16,15 @@ const settle = { type: "spring", stiffness: 140, damping: 13, mass: 1 } as const
  * 範囲がそこに閉じてしまい、ほかの文字の上で反転しなくなる。
  */
 function HaBlock() {
-  const reduce = useReducedMotion();
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  // つかみ直すと、戻っている途中のアニメーションは Motion の drag が止める
-  const onDragEnd = (_: PointerEvent | MouseEvent | TouchEvent, info: PanInfo) => {
-    const opts = (velocity: number) => (reduce ? { duration: 0 } : { ...settle, velocity });
-    animate(x, 0, opts(info.velocity.x));
-    animate(y, 0, opts(info.velocity.y));
-  };
-
   return (
     <span aria-hidden className="relative inline-block">
       <span data-ha className="inline-block">
         <span className="relative top-[0.085em] inline-block">H</span>
         <span className="relative -top-[0.075em] inline-block">A</span>
       </span>
-      <motion.span
+      <DragBack
         data-box
-        drag
-        dragMomentum={false}
-        onDragEnd={onDragEnd}
-        style={{ x, y }}
-        className="absolute inset-x-0 top-[0.14em] bottom-[0.14em] z-10 cursor-grab touch-none bg-white mix-blend-difference active:cursor-grabbing"
+        className="absolute inset-x-0 top-[0.14em] bottom-[0.14em] z-10 bg-white mix-blend-difference"
       />
     </span>
   );

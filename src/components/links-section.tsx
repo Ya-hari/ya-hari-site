@@ -6,7 +6,7 @@ import { SocialList } from "@/components/social-list";
 export function LinksSection() {
   return (
     <Reveal className="px-6 pt-24 md:px-20 md:pt-32">
-      <SectionHeading title="LINKS" index="06" />
+      <SectionHeading title="LINKS" index="05" />
       <div className="mt-10 md:mr-[8.5rem] md:ml-[3.5rem]">
         <SocialList />
       </div>

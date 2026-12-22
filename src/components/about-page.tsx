@@ -14,7 +14,7 @@ export function AboutPage({ contrib }: { contrib: Contributions | null }) {
 
   return (
     <PageBody>
-      <SectionHeading title="ABOUT" index="01" />
+      <SectionHeading title="ABOUT" index="01" as="h1" />
 
       <div className="mt-10 flex flex-col gap-10 md:ml-[3.5rem] md:flex-row md:gap-16">
         <Image
@@ -23,7 +23,9 @@ export function AboutPage({ contrib }: { contrib: Contributions | null }) {
           alt={a.name}
           width={220}
           height={220}
-          priority
+          // ページを開いてすぐ見える画像なので、遅延読み込みをやめて先に取る
+          loading="eager"
+          fetchPriority="high"
           className="size-[220px] shrink-0 object-cover"
         />
         <dl className="flex-1 border-t border-foreground">

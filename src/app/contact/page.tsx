@@ -1,8 +1,14 @@
-import type { Metadata } from "next";
 import { ContactPage } from "@/components/contact-page";
+import { JsonLd } from "@/components/json-ld";
+import { PAGES, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata = pageMetadata(PAGES.contact);
 
 export default function Page() {
-  return <ContactPage />;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd(PAGES.contact)} />
+      <ContactPage />
+    </>
+  );
 }

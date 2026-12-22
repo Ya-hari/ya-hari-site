@@ -22,7 +22,6 @@ export function About() {
             alt={a.name}
             width={140}
             height={140}
-            priority
             className="size-[140px] shrink-0 object-cover"
           />
           <div className="self-start">

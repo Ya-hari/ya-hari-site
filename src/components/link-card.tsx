@@ -19,6 +19,8 @@ export function LinkCard({ link }: { link: MutualLink & { meta: SiteMeta } }) {
           alt={`${link.name} banner`}
           width={1000}
           height={400}
+          // カードは 1〜4 列。表示幅に合った大きさの画像を選ばせる
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           unoptimized={link.image.endsWith(".gif")}
           className="block h-auto w-full border-b border-foreground"
         />

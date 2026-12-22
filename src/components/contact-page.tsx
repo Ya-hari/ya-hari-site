@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Send } from "lucide-react";
+import { GitHubLogo, XLogo } from "@/components/brand-icons";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PageShell } from "@/components/page-shell";
 import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
@@ -10,21 +13,41 @@ import { EMAIL, GITHUB, X_URL } from "@/lib/content";
 const field =
   "w-full border border-foreground bg-transparent px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
+/** 送信ボタンの状態。idle → flying（紙飛行機が飛ぶ）→ sent（メールアプリを開いた）→ しばらくして idle */
+type Phase = "idle" | "flying" | "sent";
+
 export function ContactPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const c = t.contact;
+  const reduce = useReducedMotion();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [phase, setPhase] = useState<Phase>("idle");
+  const mailto = useRef("");
+  const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(resetTimer.current), []);
+
+  const openMail = () => {
+    window.location.href = mailto.current;
+    setPhase("sent");
+    clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => setPhase("idle"), 4000);
+  };
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (phase === "flying") return;
     const subject = encodeURIComponent(`Contact from ${form.name}`);
     const body = encodeURIComponent(`${form.message}\n\n— ${form.name} <${form.email}>`);
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    mailto.current = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    // 動きを減らす設定なら、飛ばさずにすぐ開く
+    if (reduce) openMail();
+    else setPhase("flying");
   };
 
   return (
     <PageShell>
-      <SectionHeading title="CONTACT" index="07" />
+      <SectionHeading title="CONTACT" index="06" as="h1" />
 
       <a
         data-reveal
@@ -35,20 +58,32 @@ export function ContactPage() {
       </a>
 
       <div className="mt-14 grid gap-12 md:grid-cols-[1fr_1.4fr]">
-        <ul className="border-t border-foreground self-start">
+        {/* SNS：ロゴと名前を大きく出し、行全体をリンクにする（ホバーで白黒反転） */}
+        <ul className="self-start border-t border-foreground">
           {[
-            ["GitHub", GITHUB],
-            ["X", X_URL],
-          ].map(([label, href]) => (
+            { label: "X", note: lang === "ja" ? "旧 Twitter" : "formerly Twitter", handle: "@Yaaaaahari", href: X_URL, Logo: XLogo },
+            { label: "GitHub", note: "Code", handle: "@Ya-hari", href: GITHUB, Logo: GitHubLogo },
+          ].map(({ label, note, handle, href, Logo }) => (
             <li key={label} data-reveal className="border-b border-foreground">
               <a
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between py-4 text-2xl font-bold hover:underline underline-offset-4"
+                aria-label={`${label}（${handle}）`}
+                className="group flex items-center gap-4 px-2 py-5 transition-colors hover:bg-foreground hover:text-background md:gap-5 md:px-4"
               >
-                {label}
-                <span className="font-mono text-xs font-normal">{href.replace("https://", "")}</span>
+                <Logo className="size-10 shrink-0 md:size-12" />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline gap-3">
+                    <span className="text-4xl leading-none font-bold tracking-tight md:text-5xl">{label}</span>
+                    <span className="font-mono text-xs opacity-70">{note}</span>
+                  </span>
+                  <span className="mt-2 block truncate font-mono text-sm md:text-base">{handle}</span>
+                </span>
+                <ArrowUpRight
+                  className="size-7 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 md:size-8"
+                  aria-hidden
+                />
               </a>
             </li>
           ))}
@@ -85,7 +120,36 @@ export function ContactPage() {
             />
           </label>
           <div className="flex items-center gap-4">
-            <Button type="submit">{c.form.send}</Button>
+            <Button type="submit" aria-disabled={phase === "flying"} className="relative min-w-36">
+              {/* 文字の入れ替えは、ボタンの中で上下に抜けるよう切り取る */}
+              <span className="relative block overflow-hidden">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.span
+                    key={phase === "sent" ? "sent" : phase === "flying" ? "flying" : "send"}
+                    className="block"
+                    initial={{ y: "110%" }}
+                    animate={{ y: "0%" }}
+                    exit={{ y: "-110%" }}
+                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    {phase === "sent" ? `✓ ${c.form.sent}` : phase === "flying" ? "\u00a0" : c.form.send}
+                  </motion.span>
+                </AnimatePresence>
+              </span>
+              {/* 紙飛行機：少し沈んでから、右上へ飛び去る。飛び終わったらメールアプリを開く */}
+              {phase === "flying" && (
+                <motion.span
+                  aria-hidden
+                  className="pointer-events-none absolute top-1/2 left-1/2 -mt-2 -ml-2"
+                  initial={{ x: 0, y: 0, rotate: 0, opacity: 1 }}
+                  animate={{ x: [0, -14, 320], y: [0, 6, -260], rotate: [0, -8, -18], opacity: [1, 1, 0] }}
+                  transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1], times: [0, 0.25, 1] }}
+                  onAnimationComplete={openMail}
+                >
+                  <Send className="size-4" />
+                </motion.span>
+              )}
+            </Button>
             <span className="text-xs">{c.note}</span>
           </div>
         </form>
