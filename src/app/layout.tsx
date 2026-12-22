@@ -4,6 +4,7 @@ import { LangProvider } from "@/components/lang-provider";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { PageTransition } from "@/components/page-transition";
 import { SITE_URL } from "@/lib/site-config";
 import "./globals.css";
 
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <LangProvider>
           <SmoothScroll />
           <Header />
+          <PageTransition />
           <div className="flex-1">{children}</div>
           <Footer />
         </LangProvider>

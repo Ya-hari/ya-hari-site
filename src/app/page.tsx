@@ -2,7 +2,7 @@ import { Hero } from "@/components/hero";
 import { About } from "@/components/about";
 import { Technologies } from "@/components/technologies";
 import { Works } from "@/components/works";
-import { ListeningSection } from "@/components/listening-section";
+import { VelocityMarquee } from "@/components/velocity-marquee";
 import { MutualSection } from "@/components/mutual-section";
 import { LinksSection } from "@/components/links-section";
 import { ContactSection } from "@/components/contact-section";
@@ -18,7 +18,7 @@ export default async function Home() {
       <About />
       <Technologies />
       <Works images={images} />
-      <ListeningSection />
+      <VelocityMarquee />
       <MutualSection />
       <LinksSection />
       <ContactSection />

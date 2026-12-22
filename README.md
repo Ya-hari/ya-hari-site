@@ -18,10 +18,6 @@ bun run build
 | 変数 | 用途 | 必須 |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | canonical / OGP / sitemap の URL（例: `https://ya-hari.skyia.jp`） | 推奨 |
-| `LASTFM_API_KEY` | Last.fm API キー（`/about/music` とホームの Listening） | 音楽表示に必要 |
-| `LASTFM_USER` | Last.fm のユーザー名 | 音楽表示に必要 |
-
-Last.fm の 2 つが無い場合、Listening セクションは非表示、`/about/music` は「取得できません」表示になります。
 
 ## Vercel へのデプロイ
 
@@ -29,4 +25,4 @@ Last.fm の 2 つが無い場合、Listening セクションは非表示、`/abo
 2. 上の環境変数を Production / Preview に設定
 3. Deploy
 
-外部データ（相互リンクのメタ・GitHub の OGP・GitHub の草・Last.fm）はサーバー側で取得し、ISR でキャッシュされます。
+外部データ（相互リンクのメタ・GitHub の OGP・GitHub の草）はサーバー側で取得し、ISR でキャッシュされます。

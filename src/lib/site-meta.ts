@@ -1,7 +1,7 @@
 export type MutualLink = {
   name: string;
   url: string;
-  /** public/ 配下の画像。なければ文字のみ表示 */
+  /** public/ 配下のパス、または外部画像の URL（next.config.ts が自動で許可）。なければ文字のみ表示 */
   image?: string;
 };
 
@@ -20,6 +20,7 @@ export const mutualLinks: MutualLink[] = [
   { name: "ぬこぬこ", url: "https://nukonuko-profile.pages.dev/" },
   { name: "うまいだんご", url: "https://umaii.f5.si/", image: "https://umaii.f5.si/img/banner.png" },
   { name: "しりとる", url: "https://shiritoru.com/", },
+  { name: "丼猫", url: "https://donneko.net/", image: "https://donneko.net/banner.png" },
 ];
 
 export type SiteMeta = { title?: string; description?: string; image?: string };

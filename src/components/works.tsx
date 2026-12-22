@@ -2,10 +2,70 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/components/lang-provider";
+
+const spring = { stiffness: 220, damping: 22, mass: 0.6 };
+
+/**
+ * マウスの位置に合わせて画像ブロックを立体的に傾け、中の画像を逆向きに少しずらす。
+ * タッチでは動かさない。カードの <a data-reveal> は GSAP が transform を使うので触らない。
+ */
+function TiltImage({ children }: { children: React.ReactNode }) {
+  const reduce = useReducedMotion();
+  // カーソル位置（0〜1、中央が 0.5）
+  const px = useMotionValue(0.5);
+  const py = useMotionValue(0.5);
+  const rotateX = useSpring(useTransform(py, [0, 1], [8, -8]), spring);
+  const rotateY = useSpring(useTransform(px, [0, 1], [-8, 8]), spring);
+  const imageX = useSpring(useTransform(px, [0, 1], [12, -12]), spring);
+  const imageY = useSpring(useTransform(py, [0, 1], [12, -12]), spring);
+  const glareX = useTransform(px, (v) => `${v * 100}%`);
+  const glareY = useTransform(py, (v) => `${v * 100}%`);
+  const glare = useMotionTemplate`radial-gradient(circle at ${glareX} ${glareY}, rgba(255,255,255,0.28), transparent 60%)`;
+  const glareOpacity = useSpring(0, spring);
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width);
+    py.set((e.clientY - r.top) / r.height);
+    glareOpacity.set(1);
+  };
+  const onPointerLeave = () => {
+    px.set(0.5);
+    py.set(0.5);
+    glareOpacity.set(0);
+  };
+
+  return (
+    <div style={{ perspective: 900 }} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
+      <motion.div
+        style={{ rotateX, rotateY }}
+        className="relative aspect-[454/288] w-full overflow-hidden bg-muted"
+      >
+        <motion.div style={{ x: imageX, y: imageY }} className="absolute -inset-[5%]">
+          {children}
+        </motion.div>
+        <motion.div
+          aria-hidden
+          style={{ background: glare, opacity: glareOpacity }}
+          className="pointer-events-none absolute inset-0"
+        />
+      </motion.div>
+    </div>
+  );
+}
 
 /** images: リポジトリ URL → OGP 画像 URL */
 export function Works({ images = {} }: { images?: Record<string, string> }) {
@@ -25,7 +85,7 @@ export function Works({ images = {} }: { images?: Record<string, string> }) {
           const image = w.href ? images[w.href] : undefined;
           const body = (
             <>
-              <div className="relative aspect-[454/288] w-full overflow-hidden bg-muted">
+              <TiltImage>
                 {image && (
                   <Image
                     src={image}
@@ -36,7 +96,7 @@ export function Works({ images = {} }: { images?: Record<string, string> }) {
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 )}
-              </div>
+              </TiltImage>
               <h3 className="mt-3 text-3xl leading-tight font-bold">{w.name}</h3>
               <p className="mt-1 text-xs">{w.body}</p>
             </>

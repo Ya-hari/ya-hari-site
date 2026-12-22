@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 
 const items = [
   { href: "/about", ja: "ホーム", en: "Home" },
-  { href: "/about/music", ja: "音楽", en: "Music" },
 ] as const;
 
 /** About の子ページ用ナビ。デスクトップは縦並び、モバイルは横並び */

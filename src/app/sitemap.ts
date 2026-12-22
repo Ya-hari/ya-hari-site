@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ya-hari.skyia.jp";
-const paths = ["", "/about", "/about/music", "/works", "/mutual-links", "/links", "/kubernetes", "/contact"];
+const paths = ["", "/about", "/works", "/mutual-links", "/links", "/kubernetes", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((p) => ({
