@@ -1,11 +1,35 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* dark: は OS 設定ではなく html.dark で効かせる（手動で切り替えられるように） */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #f9f9f8;
   --foreground: #050506;
   --muted: #dadada;
   --muted-foreground: #6b6b6b;
+  color-scheme: light;
+}
+
+/*
+ * ダークモード。背景と文字をそのまま入れ替える。
+ * 入れ替えにしておくと、白 + mix-blend-difference で反転させている要素
+ * （ヒーローの帯・見出しの番号）がライトと同じ見え方になる。
+ */
+.dark {
+  --background: #050506;
+  --foreground: #f9f9f8;
+  --muted: #262626;
+  --muted-foreground: #9a9a9a;
+  color-scheme: dark;
+}
+
+/* テーマ切り替え時は、ボタンから円が広がる演出だけにする（ブラウザ標準のクロスフェードを止める） */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @theme inline {

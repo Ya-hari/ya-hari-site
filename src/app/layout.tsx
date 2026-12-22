@@ -5,6 +5,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { PageTransition } from "@/components/page-transition";
+import { themeInitScript } from "@/lib/theme";
 import { SITE_URL } from "@/lib/site-config";
 import "./globals.css";
 
@@ -40,7 +41,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja" className={`${inter.variable} ${mono.variable} ${noto.variable}`}>
+    // suppressHydrationWarning: テーマ用のスクリプトが、描画前に html へ dark を付けるため
+    <html lang="ja" className={`${inter.variable} ${mono.variable} ${noto.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="relative flex min-h-screen flex-col bg-background text-foreground antialiased">
         <LangProvider>
           <SmoothScroll />

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion, type Variants } from "motion/react";
 import { useLang } from "@/components/lang-provider";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 /** サイト共通の減速カーブ（Lenis の expo-out に合わせる） */
@@ -92,6 +93,7 @@ export function Header() {
               </span>
             ))}
           </div>
+          <ThemeToggle />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
