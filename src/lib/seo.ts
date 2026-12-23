@@ -89,26 +89,31 @@ const abs = (path: string) => new URL(path, SITE_URL).href;
 export const PERSON_ID = abs("/#person");
 export const WEBSITE_ID = abs("/#website");
 
+/** サイトの持ち主。全ページ共通の @graph と、About の ProfilePage の両方で使う */
+function personNode() {
+  const ja = content.ja;
+  return {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: ja.about.name,
+    alternateName: ["Ya-hari", "Yahari"],
+    url: abs("/"),
+    image: abs("/icon.png"),
+    jobTitle: ja.about.role,
+    description: SITE_DESCRIPTION,
+    email: `mailto:${EMAIL}`,
+    address: { "@type": "PostalAddress", addressLocality: "Tokyo", addressCountry: "JP" },
+    knowsAbout: [...new Set(technologies.flatMap((g) => g.items))],
+    sameAs: [GITHUB, X_URL],
+  };
+}
+
 /** 全ページ共通：サイトと、その持ち主（Person） */
 export function siteJsonLd() {
-  const ja = content.ja;
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Person",
-        "@id": PERSON_ID,
-        name: ja.about.name,
-        alternateName: ["Ya-hari", "Yahari"],
-        url: abs("/"),
-        image: abs("/icon.png"),
-        jobTitle: ja.about.role,
-        description: SITE_DESCRIPTION,
-        email: `mailto:${EMAIL}`,
-        address: { "@type": "PostalAddress", addressLocality: "Tokyo", addressCountry: "JP" },
-        knowsAbout: [...new Set(technologies.flatMap((g) => g.items))],
-        sameAs: [GITHUB, X_URL],
-      },
+      personNode(),
       {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
@@ -136,7 +141,11 @@ export function breadcrumbJsonLd(page: PageInfo) {
   };
 }
 
-/** About：プロフィールページ */
+/**
+ * About：プロフィールページ。
+ * mainEntity は @id の参照だけにせず、Person を中に書く
+ * （Google のリッチリザルトの判定が、別の script タグの @id までたどるとは限らないため）
+ */
 export function profilePageJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -146,7 +155,7 @@ export function profilePageJsonLd() {
     description: PAGES.about.description,
     inLanguage: "ja",
     isPartOf: { "@id": WEBSITE_ID },
-    mainEntity: { "@id": PERSON_ID },
+    mainEntity: personNode(),
   };
 }
 
